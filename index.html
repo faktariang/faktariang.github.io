@@ -83,7 +83,7 @@ a.btn{text-decoration:none;display:block}
       <div class="judul"><span class="a">MISI</span><br><span class="b">FAKTA RIANG!</span></div>
     </div>
     <div class="stage"><canvas id="abu0" width="208" height="304" style="width:104px;height:152px;image-rendering:pixelated"></canvas>
-      <div class="bubble"><span class="nama">ABU CHIBI</span>Hai! Jom uji otak kau dengan <b>10 soalan</b> dari video Fakta Riang bulan ni! 🧠</div></div>
+      <div class="bubble"><span class="nama">ABU CHIBI</span>Hai! Jom uji otak kau dengan soalan dari video <b>Fakta Riang</b>! 🧠</div></div>
     <button class="btn big" id="btnMula">MULA MISI ▶</button>
     <div class="kecil" id="rekod"></div>
     <div class="kecil">Soalan baru setiap bulan. Tiada daftar masuk, tiada data dikumpul. 😊</div>
@@ -166,7 +166,7 @@ const SFX={
 // Satu elemen audio sahaja, 'dibuka' semasa sentuhan pertama (MULA MISI),
 // supaya telefon (Android/iPhone) benarkan VO seterusnya dimainkan.
 const voEl=new Audio();voEl.preload='auto';
-const VOFILE={mula:'vo/mula.mp3',emas:'vo/emas.mp3',perak:'vo/perak.mp3',gangsa:'vo/gangsa.mp3',penutup:'vo/penutup.mp3'};
+const VOFILE={mula:'vo/mula.mp3?v=2',emas:'vo/emas.mp3',perak:'vo/perak.mp3',gangsa:'vo/gangsa.mp3',penutup:'vo/penutup.mp3'};
 ['emas','perak','gangsa','penutup'].forEach(k=>{const l=document.createElement('link');l.rel='prefetch';l.href=VOFILE[k];document.head.appendChild(l)});
 let voTalk=null,voLepas=null;
 function senyap(){voLepas=null;try{voEl.pause()}catch(e){}clearInterval(voTalk)}
