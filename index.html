@@ -120,10 +120,11 @@ a.btn{text-decoration:none;display:block}
     <div class="stage" style="justify-content:center"><canvas id="abu2" width="208" height="304" style="width:104px;height:152px;image-rendering:pixelated"></canvas></div>
     <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px">
       <button class="btn big" id="kongsi">📤 KONGSI SKOR AKU</button>
-      <a class="btn big biru" id="sub" target="_blank" rel="noopener">🔔 TONTON FAKTA RIANG</a>
+      <a class="btn big" id="subscribe" target="_blank" rel="noopener" style="background:#FF0000;color:#fff">▶ SUBSCRIBE FAKTA RIANG</a>
+      <a class="btn big biru" id="sub" target="_blank" rel="noopener">📺 TONTON VIDEO FAKTA RIANG</a>
       <button class="btn" id="lagi">🔁 Main lagi</button>
     </div>
-    <div class="kecil">Misi baru keluar setiap awal bulan. Jumpa lagi! 👋</div>
+    <div class="kecil" style="font-size:14px;font-weight:900;color:#1B2440">Nantikan MISI baru setiap bulan. 🎮</div>
   </section>
 </div>
 
@@ -190,7 +191,7 @@ function tamat(){
   tunjuk('tamat');SFX.tamat();const n=S.length;
   $('skor').textContent=`${markah}/${n}`;
   const [m,t]=markah>=n-1?['🥇','Pingat EMAS! Kau memang Pembongkar Fakta sejati!']:markah>=Math.ceil(n*.6)?['🥈','Pingat PERAK! Sikit lagi nak dapat emas!']:['🥉','Pingat GANGSA! Tonton video Fakta Riang, lepas tu cuba lagi!'];
-  $('medal').textContent=m;$('mesej').textContent=t;$('sub').href=MISI.channel;
+  $('medal').textContent=m;$('mesej').textContent=t;$('sub').href=MISI.channel;$('subscribe').href=MISI.channel+'?sub_confirmation=1';
   const k='fr_rekod_'+MISI.bulan;const lama=+(baca(k)||0);if(markah>lama)simpan(k,markah);
   cakap('abu2',markah>=n-1?P.hore:P.bagus,'.',null);if(markah>=Math.ceil(n*.6))confetti(140);
 }
