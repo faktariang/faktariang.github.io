@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Misi Fakta Riang 🎮</title>
+<meta name="description" content="Game kuiz Fakta Riang bersama Abu Chibi. 10 soalan baru setiap bulan!">
+<meta property="og:title" content="Misi Fakta Riang 🎮">
+<meta property="og:description" content="Berapa markah kau? 10 soalan fakta dari video Fakta Riang bulan ni!">
+<link rel="icon" href="fr_icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@900&family=Inter:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1B2440;--biru:#2A55BE;--kuning:#FFC531;--coral:#FF5A47;--hijau:#2FBF71;--latar:#EAF5FF}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:Inter,system-ui,sans-serif;color:var(--navy);background:radial-gradient(circle at 50% 30%,#FFFFFF 0%,#BFE3FF 75%) fixed;display:flex;justify-content:center;overflow-x:hidden}
+.app{width:100%;max-width:480px;min-height:100%;padding:14px 16px 28px;display:flex;flex-direction:column;position:relative}
+.top{display:flex;align-items:center;gap:10px}
+.top img{width:44px;height:auto;filter:drop-shadow(2px 3px 0 rgba(27,36,64,.25))}
+.top .t1{font:900 20px/1 'Fira Sans',Inter,sans-serif;letter-spacing:.5px}
+.top .t2{font:800 12px Inter;color:var(--biru);margin-top:3px}
+.top .bunyi{margin-left:auto;font-size:22px;background:#fff;border:4px solid var(--navy);border-radius:14px;width:46px;height:42px;box-shadow:3px 3px 0 var(--navy);cursor:pointer}
+.dots{display:flex;gap:6px;justify-content:center;margin:14px 0 6px}
+.dot{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--navy)}
+.dot.ok{background:var(--hijau)}.dot.no{background:var(--coral)}.dot.now{background:var(--kuning);transform:scale(1.2)}
+.stage{position:relative;display:flex;align-items:flex-end;gap:6px;margin-top:4px;min-height:150px}
+#abu{width:104px;height:152px;image-rendering:pixelated;flex:none}
+.bubble{position:relative;background:#fff;border:4px solid var(--navy);border-radius:18px;padding:10px 12px;font:800 15px/1.3 Inter;box-shadow:4px 4px 0 var(--navy);margin-bottom:60px;flex:1}
+.bubble:before{content:"";position:absolute;left:-14px;bottom:14px;border:10px solid transparent;border-right-color:var(--navy);border-left:0}
+.bubble .nama{font:900 11px 'Fira Sans';color:var(--biru);letter-spacing:1px;display:block;margin-bottom:2px}
+.card{background:#fff;border:5px solid var(--navy);border-radius:24px;box-shadow:6px 7px 0 var(--navy);padding:18px 16px;margin-top:8px}
+.no-s{display:inline-block;font:900 14px 'Fira Sans';background:var(--biru);color:#fff;padding:5px 12px;border-radius:30px;margin-bottom:10px}
+.tag{display:inline-block;font:900 12px Inter;background:var(--kuning);padding:5px 10px;border-radius:30px;margin-left:6px;border:3px solid var(--navy)}
+.q{font:900 21px/1.28 Inter}
+.opts{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.opts.bs{flex-direction:row}
+.btn{font:900 18px/1.2 Inter;color:var(--navy);background:#fff;border:5px solid var(--navy);border-radius:18px;padding:14px 12px;box-shadow:5px 5px 0 var(--navy);cursor:pointer;text-align:center;flex:1;transition:transform .08s}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--navy)}
+.btn.betul{background:#DFF7E8}.btn.salah{background:#FFE3DF}
+.btn.right{background:var(--hijau);color:#fff}.btn.wrong{background:var(--coral);color:#fff;opacity:.85}
+.btn.dim{opacity:.45}
+.btn:disabled{cursor:default}
+.big{font:900 22px 'Fira Sans',Inter;background:var(--kuning);padding:16px;width:100%}
+.big.biru{background:var(--biru);color:#fff}
+.fb{margin-top:14px;display:none}
+.fb.show{display:block;animation:naik .35s ease-out}
+.verdict{font:900 28px 'Fira Sans',Inter;-webkit-text-stroke:7px #fff;paint-order:stroke fill;filter:drop-shadow(3px 4px 0 var(--navy));transform:skew(-8deg) rotate(-3deg);display:inline-block}
+.verdict.ok{color:var(--hijau)}.verdict.no{color:var(--coral)}
+.fakta{background:#FFF6CF;border:4px solid var(--navy);border-radius:16px;padding:12px 14px;font:700 15px/1.4 Inter;margin-top:10px}
+.fakta b{font-weight:900;color:var(--biru)}
+.row{display:flex;gap:10px;margin-top:12px}
+.row .btn{font-size:15px;padding:12px 8px}
+a.btn{text-decoration:none;display:block}
+.vid{background:var(--coral);color:#fff}
+@keyframes naik{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes goyang{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.pop{animation:pop .35s ease-out}.goyang{animation:goyang .3s}
+.hero{text-align:center;margin-top:10px}
+.judul{font:900 46px/1.02 'Fira Sans',Inter;-webkit-text-stroke:12px #fff;paint-order:stroke fill;filter:drop-shadow(5px 6px 0 var(--navy));transform:skew(-8deg) rotate(-3deg);display:inline-block;margin:14px 0 6px}
+.judul .a{color:var(--biru)}.judul .b{color:var(--coral)}
+.sub{font:800 16px/1.4 Inter;margin:10px 6px 18px}
+.medal{font-size:84px;line-height:1;margin:6px 0}
+.skor{font:900 64px 'Fira Sans';color:var(--biru);-webkit-text-stroke:10px #fff;paint-order:stroke fill;filter:drop-shadow(4px 5px 0 var(--navy))}
+.kecil{font:700 12px/1.4 Inter;color:#4A587A;text-align:center;margin-top:18px}
+.hide{display:none!important}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="app">
+  <div class="top">
+    <img src="fr_icon.png" alt="Fakta Riang">
+    <div><div class="t1">MISI FAKTA RIANG</div><div class="t2" id="bulan"></div></div>
+    <button class="bunyi" id="bunyi" aria-label="Bunyi">🔊</button>
+  </div>
+
+  <!-- SKRIN MULA -->
+  <section id="mula">
+    <div class="hero">
+      <div class="judul"><span class="a">MISI</span><br><span class="b">FAKTA RIANG!</span></div>
+    </div>
+    <div class="stage"><canvas id="abu0" width="208" height="304" style="width:104px;height:152px;image-rendering:pixelated"></canvas>
+      <div class="bubble"><span class="nama">ABU CHIBI</span>Hai! Jom uji otak kau dengan <b>10 soalan</b> dari video Fakta Riang bulan ni! 🧠</div></div>
+    <button class="btn big" id="btnMula">MULA MISI ▶</button>
+    <div class="kecil" id="rekod"></div>
+    <div class="kecil">Soalan baru setiap bulan. Tiada daftar masuk, tiada data dikumpul. 😊</div>
+  </section>
+
+  <!-- SKRIN SOALAN -->
+  <section id="main" class="hide">
+    <div class="dots" id="dots"></div>
+    <div class="stage"><canvas id="abu" width="208" height="304"></canvas>
+      <div class="bubble"><span class="nama">ABU CHIBI</span><span id="cakap"></span></div></div>
+    <div class="card" id="kad">
+      <span class="no-s" id="noS"></span><span class="tag" id="jenis"></span>
+      <div class="q" id="q"></div>
+      <div class="opts" id="opts"></div>
+      <div class="fb" id="fb">
+        <div class="verdict" id="verdict"></div>
+        <div class="fakta" id="fakta"></div>
+        <div class="row">
+          <a class="btn vid" id="vid" target="_blank" rel="noopener">▶ Tonton video</a>
+          <button class="btn biru big" id="next" style="font-size:16px;padding:12px 8px">SETERUSNYA →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKRIN TAMAT -->
+  <section id="tamat" class="hide">
+    <div class="hero">
+      <div class="judul" style="font-size:38px"><span class="a">MISI</span> <span class="b">SELESAI!</span></div>
+      <div class="medal" id="medal"></div>
+      <div class="skor" id="skor"></div>
+      <div class="sub" id="mesej"></div>
+    </div>
+    <div class="stage" style="justify-content:center"><canvas id="abu2" width="208" height="304" style="width:104px;height:152px;image-rendering:pixelated"></canvas></div>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px">
+      <button class="btn big" id="kongsi">📤 KONGSI SKOR AKU</button>
+      <a class="btn big biru" id="sub" target="_blank" rel="noopener">🔔 TONTON FAKTA RIANG</a>
+      <button class="btn" id="lagi">🔁 Main lagi</button>
+    </div>
+    <div class="kecil">Misi baru keluar setiap awal bulan. Jumpa lagi! 👋</div>
+  </section>
+</div>
+
+<script src="abu.js"></script>
+<script src="soalan.js"></script>
+<script>
+// ---------- utiliti ----------
+const $=id=>document.getElementById(id);
+const S=MISI.soalan;let i=0,markah=0,hasil=[],bunyiOn=true;
+$('bulan').textContent='MISI '+MISI.bulan;
+const simpan=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const baca=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+try{const b=baca('fr_bunyi');if(b==='0')bunyiOn=false}catch(e){}
+$('bunyi').textContent=bunyiOn?'🔊':'🔇';
+
+// ---------- Abu ----------
+function lukisAbu(id,pose,mulut){const cv=$(id);if(!cv)return;cv.getContext('2d').clearRect(0,0,cv.width,cv.height);draw(cv,abu({...pose,mouth:mulut||0}),8,0,0,{})}
+let talkT=null;
+function cakap(id,pose,teks,target){
+  if(target)$(target).innerHTML=teks;
+  clearInterval(talkT);let n=0;const max=Math.min(16,4+teks.length/6|0);
+  talkT=setInterval(()=>{lukisAbu(id,pose,n%2?2:1);if(++n>max){clearInterval(talkT);lukisAbu(id,pose,0)}},110);
+}
+const P={biasa:{},terangkan:{arms:'point'},fikir:{arms:'think',face:'flat'},bagus:{arms:'thumb',face:'wink'},
+ terkejut:{arms:'up',face:'wide',browUp:true},sedih:{arms:'idle',face:'sad'},hore:{arms:'up',face:'smile'}};
+
+// ---------- bunyi 8-bit (WebAudio, tiada fail) ----------
+let ac=null;
+function nada(f,t0,d,jenis,vol){if(!bunyiOn)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=jenis||'square';o.frequency.value=f;const s=ac.currentTime+t0;g.gain.setValueAtTime(vol||.08,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d+.02)}catch(e){}}
+const SFX={
+ klik:()=>nada(880,0,.06),
+ betul:()=>{[1047,1319,1568,2093].forEach((f,k)=>nada(f,k*.07,.12))},
+ salah:()=>{nada(220,0,.18,'sawtooth',.07);nada(165,.16,.3,'sawtooth',.07)},
+ mula:()=>{[523,659,784,1047].forEach((f,k)=>nada(f,k*.09,.14,'square',.07))},
+ tamat:()=>{[784,988,1175,1568,1319,1568].forEach((f,k)=>nada(f,k*.12,.18,'square',.07))}
+};
+
+// ---------- aliran game ----------
+function tunjuk(sk){['mula','main','tamat'].forEach(s=>$(s).classList.toggle('hide',s!==sk));window.scrollTo(0,0)}
+function dots(){$('dots').innerHTML=S.map((_,k)=>`<div class="dot ${hasil[k]!==undefined?(hasil[k]?"ok":"no"):k===i?"now":""}"></div>`).join('')}
+function soalan(){
+  const s=S[i];dots();$('fb').classList.remove('show');
+  $('noS').textContent=`SOALAN ${i+1}/${S.length}`;$('jenis').textContent=s.jenis==='bs'?'BETUL / SALAH':'PILIH A / B';
+  $('q').textContent=s.teks;$('kad').classList.remove('pop');void $('kad').offsetWidth;$('kad').classList.add('pop');
+  const o=$('opts');o.className='opts'+(s.jenis==='bs'?' bs':'');
+  const pil=s.jenis==='bs'?[['✔ BETUL',true,'betul'],['✘ SALAH',false,'salah']]:s.pilihan.map((p,k)=>[(k?'B. ':'A. ')+p,k,'']);
+  o.innerHTML='';pil.forEach(([t,v,c])=>{const b=document.createElement('button');b.className='btn '+c;b.textContent=t;b.onclick=()=>jawab(v,b);o.appendChild(b)});
+  const ayat=['Hmm... yang ni senang ke susah? 🤔','Fikir baik-baik ya!','Aku pun hampir tersilap yang ni!','Jangan teka sembarangan! 😆','Ingat lagi video ni?'];
+  cakap('abu',P.fikir,ayat[i%ayat.length],'cakap');
+}
+function jawab(v,btn){
+  const s=S[i];const betul=v===s.jawapan;hasil[i]=betul;if(betul)markah++;
+  [...$('opts').children].forEach((b,k)=>{b.disabled=true;const val=s.jenis==='bs'?(k===0):k;if(val===s.jawapan)b.classList.add('right');else if(b===btn)b.classList.add('wrong');else b.classList.add('dim')});
+  const vd=$('verdict');vd.className='verdict '+(betul?'ok':'no');vd.textContent=betul?'✅ BETUL!':'❌ ALAMAK!';
+  $('fakta').innerHTML='<b>💡 Fakta:</b> '+s.fakta;$('vid').href=s.video||MISI.channel;
+  $('next').textContent=i===S.length-1?'LIHAT SKOR 🏆':'SETERUSNYA →';
+  $('fb').classList.add('show');
+  if(betul){SFX.betul();confetti(40);cakap('abu',P.bagus,['Hebat! Otak kau power! 💪','Betul! Kau memang kawan Fakta Riang!','Wah, laju betul jawab! ⚡'][i%3],'cakap')}
+  else{SFX.salah();$('kad').classList.add('goyang');setTimeout(()=>$('kad').classList.remove('goyang'),320);cakap('abu',P.sedih,['Alamak! Tak apa, sekarang kau dah tahu! 😅','Ala, hampir je! Tengok fakta ni.','Hehe, aku pun pernah salah yang ni!'][i%3],'cakap')}
+  setTimeout(()=>$('fb').scrollIntoView({behavior:'smooth',block:'nearest'}),150);dots();
+}
+function seterusnya(){SFX.klik();i++;if(i<S.length)soalan();else tamat()}
+function tamat(){
+  tunjuk('tamat');SFX.tamat();const n=S.length;
+  $('skor').textContent=`${markah}/${n}`;
+  const [m,t]=markah>=n-1?['🥇','Pingat EMAS! Kau memang Pembongkar Fakta sejati!']:markah>=Math.ceil(n*.6)?['🥈','Pingat PERAK! Sikit lagi nak dapat emas!']:['🥉','Pingat GANGSA! Tonton video Fakta Riang, lepas tu cuba lagi!'];
+  $('medal').textContent=m;$('mesej').textContent=t;$('sub').href=MISI.channel;
+  const k='fr_rekod_'+MISI.bulan;const lama=+(baca(k)||0);if(markah>lama)simpan(k,markah);
+  cakap('abu2',markah>=n-1?P.hore:P.bagus,'.',null);if(markah>=Math.ceil(n*.6))confetti(140);
+}
+function mula(){i=0;markah=0;hasil=[];SFX.mula();tunjuk('main');soalan()}
+
+// ---------- kongsi skor (gambar) ----------
+async function kongsi(){
+  SFX.klik();const c=document.createElement('canvas');c.width=1080;c.height=1080;const x=c.getContext('2d');
+  const g=x.createRadialGradient(540,420,60,540,540,760);g.addColorStop(0,'#FFFFFF');g.addColorStop(1,'#8CCBFF');x.fillStyle=g;x.fillRect(0,0,1080,1080);
+  const teks=(t,y,sz,warna,strok)=>{x.font=`900 ${sz}px "Fira Sans", Inter, sans-serif`;x.textAlign='center';x.lineJoin='round';x.lineWidth=strok;x.strokeStyle='#fff';x.strokeText(t,540,y);x.fillStyle='#1B2440';x.fillText(t,546,y+7);x.fillStyle=warna;x.fillText(t,540,y)};
+  teks('MISI FAKTA RIANG',150,84,'#2A55BE',22);teks(MISI.bulan,225,46,'#FF5A47',14);
+  x.font='170px serif';x.textAlign='center';x.fillText($('medal').textContent,540,430);
+  teks(`AKU DAPAT ${markah}/${S.length}!`,600,118,'#2A55BE',26);
+  const a=document.createElement('canvas');a.width=26*12;a.height=38*12;draw(a,abu({...P.hore}),12,0,0,{});x.imageSmoothingEnabled=false;x.drawImage(a,384,610,312,456);
+  teks('Boleh kau lawan? 😎',1040,44,'#1B2440',12);
+  const blob=await new Promise(r=>c.toBlob(r,'image/png'));const url=location.href.split('#')[0];
+  const file=new File([blob],'skor-misi-fakta-riang.png',{type:'image/png'});
+  const msg=`Aku dapat ${markah}/${S.length} dalam Misi Fakta Riang ${MISI.bulan}! Boleh kau lawan? 🧠 ${url}`;
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:msg});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{if(navigator.share){await navigator.share({text:msg,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  const l=document.createElement('a');l.href=URL.createObjectURL(blob);l.download=file.name;l.click();
+}
+
+// ---------- konfeti ----------
+const cf=$('confetti'),cx=cf.getContext('2d');let parts=[],raf=0;
+function confetti(n){cf.width=innerWidth;cf.height=innerHeight;const col=['#FFC531','#2A55BE','#FF5A47','#2FBF71','#9BE3F2'];
+ for(let k=0;k<n;k++)parts.push({x:innerWidth/2+(Math.random()-.5)*120,y:innerHeight*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*12-4,s:6+Math.random()*7,c:col[k%5],r:Math.random()*6,l:90});
+ if(!raf)loop()}
+function loop(){cx.clearRect(0,0,cf.width,cf.height);parts.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.r+=.2;p.l--;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);cx.restore()});
+ parts=parts.filter(p=>p.l>0&&p.y<cf.height+40);raf=parts.length?requestAnimationFrame(loop):0;if(!raf)cx.clearRect(0,0,cf.width,cf.height)}
+
+// ---------- butang ----------
+$('btnMula').onclick=mula;$('next').onclick=seterusnya;$('lagi').onclick=()=>{SFX.klik();tunjuk('mula')};$('kongsi').onclick=kongsi;
+$('bunyi').onclick=()=>{bunyiOn=!bunyiOn;$('bunyi').textContent=bunyiOn?'🔊':'🔇';simpan('fr_bunyi',bunyiOn?'1':'0');if(bunyiOn)SFX.klik()};
+const r=baca('fr_rekod_'+MISI.bulan);if(r)$('rekod').textContent=`🏆 Rekod terbaik kau bulan ni: ${r}/${S.length}`;
+cakap('abu0',{arms:'palm'},'Hai! Jom uji otak kau!',null);
+</script>
+</body>
+</html>
