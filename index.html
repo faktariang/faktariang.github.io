@@ -162,6 +162,16 @@ const SFX={
  tamat:()=>{[784,988,1175,1568,1319,1568].forEach((f,k)=>nada(f,k*.12,.18,'square',.07))}
 };
 
+// ---------- suara Abu (VO) ----------
+const VO={};['mula','emas','perak','gangsa','penutup'].forEach(k=>{VO[k]=new Audio('vo/'+k+'.mp3');VO[k].preload='auto'});
+let voNow=null,voTalk=null;
+function senyap(){if(voNow){voNow.onended=null;voNow.pause();voNow=null}clearInterval(voTalk)}
+function suara(k,abuId,pose,lepas){senyap();if(!bunyiOn){lepas&&lepas();return}
+  const a=VO[k];voNow=a;try{a.currentTime=0}catch(e){}
+  let n=0;clearInterval(talkT);voTalk=setInterval(()=>{if(a.paused){clearInterval(voTalk);lukisAbu(abuId,pose,0);return}lukisAbu(abuId,pose,(n++%3)?(n%2?2:1):0)},110);
+  a.onended=()=>{clearInterval(voTalk);lukisAbu(abuId,pose,0);voNow=null;lepas&&lepas()};
+  const p=a.play();if(p&&p.catch)p.catch(()=>{clearInterval(voTalk);lepas&&lepas()})}
+
 // ---------- aliran game ----------
 function tunjuk(sk){['mula','main','tamat'].forEach(s=>$(s).classList.toggle('hide',s!==sk));window.scrollTo(0,0)}
 function dots(){$('dots').innerHTML=S.map((_,k)=>`<div class="dot ${hasil[k]!==undefined?(hasil[k]?"ok":"no"):k===i?"now":""}"></div>`).join('')}
@@ -186,16 +196,16 @@ function jawab(v,btn){
   else{SFX.salah();$('kad').classList.add('goyang');setTimeout(()=>$('kad').classList.remove('goyang'),320);cakap('abu',P.sedih,['Alamak! Tak apa, sekarang kau dah tahu! 😅','Ala, hampir je! Tengok fakta ni.','Hehe, aku pun pernah salah yang ni!'][i%3],'cakap')}
   setTimeout(()=>$('fb').scrollIntoView({behavior:'smooth',block:'nearest'}),150);dots();
 }
-function seterusnya(){SFX.klik();i++;if(i<S.length)soalan();else tamat()}
+function seterusnya(){SFX.klik();senyap();i++;if(i<S.length)soalan();else tamat()}
 function tamat(){
   tunjuk('tamat');SFX.tamat();const n=S.length;
   $('skor').textContent=`${markah}/${n}`;
   const [m,t]=markah>=n-1?['🥇','Pingat EMAS! Kau memang Pembongkar Fakta sejati!']:markah>=Math.ceil(n*.6)?['🥈','Pingat PERAK! Sikit lagi nak dapat emas!']:['🥉','Pingat GANGSA! Tonton video Fakta Riang, lepas tu cuba lagi!'];
   $('medal').textContent=m;$('mesej').textContent=t;$('sub').href=MISI.channel;$('subscribe').href=MISI.channel+'?sub_confirmation=1';
   const k='fr_rekod_'+MISI.bulan;const lama=+(baca(k)||0);if(markah>lama)simpan(k,markah);
-  cakap('abu2',markah>=n-1?P.hore:P.bagus,'.',null);if(markah>=Math.ceil(n*.6))confetti(140);
+  const kp=markah>=n-1?'emas':markah>=Math.ceil(n*.6)?'perak':'gangsa';const ps=markah>=n-1?P.hore:markah>=Math.ceil(n*.6)?P.bagus:P.terangkan;lukisAbu('abu2',ps,0);setTimeout(()=>suara(kp,'abu2',ps,()=>setTimeout(()=>suara('penutup','abu2',P.terangkan),250)),900);if(markah>=Math.ceil(n*.6))confetti(140);
 }
-function mula(){i=0;markah=0;hasil=[];SFX.mula();tunjuk('main');soalan()}
+function mula(){i=0;markah=0;hasil=[];SFX.mula();tunjuk('main');soalan();setTimeout(()=>{if(i===0)suara('mula','abu',P.terangkan)},450)}
 
 // ---------- kongsi skor (gambar) ----------
 async function kongsi(){
@@ -224,8 +234,8 @@ function loop(){cx.clearRect(0,0,cf.width,cf.height);parts.forEach(p=>{p.vy+=.45
  parts=parts.filter(p=>p.l>0&&p.y<cf.height+40);raf=parts.length?requestAnimationFrame(loop):0;if(!raf)cx.clearRect(0,0,cf.width,cf.height)}
 
 // ---------- butang ----------
-$('btnMula').onclick=mula;$('next').onclick=seterusnya;$('lagi').onclick=()=>{SFX.klik();tunjuk('mula')};$('kongsi').onclick=kongsi;
-$('bunyi').onclick=()=>{bunyiOn=!bunyiOn;$('bunyi').textContent=bunyiOn?'🔊':'🔇';simpan('fr_bunyi',bunyiOn?'1':'0');if(bunyiOn)SFX.klik()};
+$('btnMula').onclick=mula;$('next').onclick=seterusnya;$('lagi').onclick=()=>{SFX.klik();senyap();tunjuk('mula')};$('kongsi').onclick=kongsi;
+$('bunyi').onclick=()=>{bunyiOn=!bunyiOn;if(!bunyiOn)senyap();$('bunyi').textContent=bunyiOn?'🔊':'🔇';simpan('fr_bunyi',bunyiOn?'1':'0');if(bunyiOn)SFX.klik()};
 const r=baca('fr_rekod_'+MISI.bulan);if(r)$('rekod').textContent=`🏆 Rekod terbaik kau bulan ni: ${r}/${S.length}`;
 cakap('abu0',{arms:'palm'},'Hai! Jom uji otak kau!',null);
 </script>
