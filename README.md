@@ -1,7 +1,7 @@
 # 🎮 Misi Fakta Riang
 
 Game kuiz bulanan Fakta Riang bersama Abu Chibi.
-Main di: https://lfnisme27.github.io/faktariang/
+Main di: https://faktariang.github.io/
 
 ## Kemas kini setiap bulan
 Tukar **`soalan.js` sahaja**: kemas kini `bulan`, 10 soalan, dan pautan `video` setiap soalan.
