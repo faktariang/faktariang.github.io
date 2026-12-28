@@ -4,7 +4,7 @@ Game kuiz bulanan Fakta Riang bersama Abu Chibi.
 Main di: https://faktariang.github.io/
 
 ## Kemas kini setiap bulan
-Tukar **`soalan.js` sahaja**: kemas kini `bulan`, 10 soalan, dan pautan `video` setiap soalan.
+Tukar **`soalan.js` sahaja**: kemas kini `bulan`, 15 soalan, dan pautan `video` setiap soalan.
 - `jenis: "bs"` = Betul/Salah, `jawapan: true` atau `false`
 - `jenis: "ab"` = pilihan A/B, `jawapan: 0` (A) atau `1` (B)
 
