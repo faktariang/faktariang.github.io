@@ -176,6 +176,26 @@ function suara(k,abuId,pose,lepas){senyap();if(!bunyiOn){lepas&&lepas();return}
   let n=0;clearInterval(talkT);voTalk=setInterval(()=>{if(voEl.paused&&n>3){clearInterval(voTalk);lukisAbu(abuId,pose,0);return}lukisAbu(abuId,pose,(n++%3)?(n%2?2:1):0)},110);
   const p=voEl.play();if(p&&p.catch)p.catch(()=>{clearInterval(voTalk);lukisAbu(abuId,pose,0)})}
 
+// ---------- muzik latar 8-bit (WebAudio, tiada fail) ----------
+// Main semasa soalan sahaja, perlahan, dan jadi lebih perlahan bila Abu bercakap.
+const MZ={langkah:60/132/2,
+ melodi:[72,0,76,79,0,76,72,0, 74,0,77,81,0,77,74,0, 76,0,79,84,0,79,76,0, 79,77,76,74,72,0,0,0],
+ bes:[48,0,55,0,48,0,55,0, 50,0,57,0,50,0,57,0, 52,0,59,0,52,0,59,0, 55,0,53,0,48,0,0,0]};
+let mzG=null,mzT=null,mzN=0,mzW=0;
+const hz=m=>440*2**((m-69)/12);
+function mzNota(m,t,d,jenis,vol){const o=ac.createOscillator(),g=ac.createGain();o.type=jenis;o.frequency.value=hz(m);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(mzG);o.start(t);o.stop(t+d+.02)}
+function muzikMula(){if(!bunyiOn||mzT)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+  if(!mzG){mzG=ac.createGain();mzG.connect(ac.destination)}mzG.gain.cancelScheduledValues(ac.currentTime);mzG.gain.setValueAtTime(voEl.paused?1:.35,ac.currentTime);
+  mzN=0;mzW=ac.currentTime+.1;
+  mzT=setInterval(()=>{while(mzW<ac.currentTime+.2){const k=mzN%MZ.melodi.length;
+    if(MZ.melodi[k])mzNota(MZ.melodi[k],mzW,MZ.langkah*.9,'square',.022);
+    if(MZ.bes[k])mzNota(MZ.bes[k],mzW,MZ.langkah*1.8,'triangle',.06);
+    mzW+=MZ.langkah;mzN++}},50)}catch(e){}}
+function muzikHenti(){clearInterval(mzT);mzT=null}
+function muzikRedup(r){if(mzG&&ac)try{mzG.gain.setTargetAtTime(r?.35:1,ac.currentTime,.08)}catch(e){}}
+voEl.addEventListener('play',()=>muzikRedup(true));voEl.addEventListener('pause',()=>muzikRedup(false));voEl.addEventListener('ended',()=>muzikRedup(false));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)muzikHenti();else if(!$('main').classList.contains('hide'))muzikMula()});
+
 // ---------- aliran game ----------
 function tunjuk(sk){['mula','main','tamat'].forEach(s=>$(s).classList.toggle('hide',s!==sk));window.scrollTo(0,0)}
 function dots(){$('dots').innerHTML=S.map((_,k)=>`<div class="dot ${hasil[k]!==undefined?(hasil[k]?"ok":"no"):k===i?"now":""}"></div>`).join('')}
@@ -202,14 +222,14 @@ function jawab(v,btn){
 }
 function seterusnya(){SFX.klik();senyap();i++;if(i<S.length)soalan();else tamat()}
 function tamat(){
-  tunjuk('tamat');SFX.tamat();const n=S.length;
+  muzikHenti();tunjuk('tamat');SFX.tamat();const n=S.length;
   $('skor').textContent=`${markah}/${n}`;
   const [m,t]=markah>=n-1?['🥇','Pingat EMAS! Kau memang Pembongkar Fakta sejati!']:markah>=Math.ceil(n*.6)?['🥈','Pingat PERAK! Sikit lagi nak dapat emas!']:['🥉','Pingat GANGSA! Tonton video Fakta Riang, lepas tu cuba lagi!'];
   $('medal').textContent=m;$('mesej').textContent=t;$('sub').href=MISI.channel;$('subscribe').href=MISI.channel+'?sub_confirmation=1';
   const k='fr_rekod_'+MISI.bulan;const lama=+(baca(k)||0);if(markah>lama)simpan(k,markah);
   const kp=markah>=n-1?'emas':markah>=Math.ceil(n*.6)?'perak':'gangsa';const ps=markah>=n-1?P.hore:markah>=Math.ceil(n*.6)?P.bagus:P.terangkan;lukisAbu('abu2',ps,0);suara(kp,'abu2',ps,()=>suara('penutup','abu2',P.terangkan));if(markah>=Math.ceil(n*.6))confetti(140);
 }
-function mula(){i=0;markah=0;hasil=[];SFX.mula();tunjuk('main');soalan();suara('mula','abu',P.terangkan)}
+function mula(){i=0;markah=0;hasil=[];SFX.mula();tunjuk('main');soalan();suara('mula','abu',P.terangkan);muzikMula()}
 
 // ---------- kongsi skor (gambar) ----------
 async function kongsi(){
@@ -238,8 +258,8 @@ function loop(){cx.clearRect(0,0,cf.width,cf.height);parts.forEach(p=>{p.vy+=.45
  parts=parts.filter(p=>p.l>0&&p.y<cf.height+40);raf=parts.length?requestAnimationFrame(loop):0;if(!raf)cx.clearRect(0,0,cf.width,cf.height)}
 
 // ---------- butang ----------
-$('btnMula').onclick=mula;$('next').onclick=seterusnya;$('lagi').onclick=()=>{SFX.klik();senyap();tunjuk('mula')};$('kongsi').onclick=kongsi;
-$('bunyi').onclick=()=>{bunyiOn=!bunyiOn;if(!bunyiOn)senyap();$('bunyi').textContent=bunyiOn?'🔊':'🔇';simpan('fr_bunyi',bunyiOn?'1':'0');if(bunyiOn)SFX.klik()};
+$('btnMula').onclick=mula;$('next').onclick=seterusnya;$('lagi').onclick=()=>{SFX.klik();senyap();muzikHenti();tunjuk('mula')};$('kongsi').onclick=kongsi;
+$('bunyi').onclick=()=>{bunyiOn=!bunyiOn;if(!bunyiOn){senyap();muzikHenti()}else if(!$('main').classList.contains('hide'))muzikMula();$('bunyi').textContent=bunyiOn?'🔊':'🔇';simpan('fr_bunyi',bunyiOn?'1':'0');if(bunyiOn)SFX.klik()};
 const r=baca('fr_rekod_'+MISI.bulan);if(r)$('rekod').textContent=`🏆 Rekod terbaik kau bulan ni: ${r}/${S.length}`;
 cakap('abu0',{arms:'palm'},'Hai! Jom uji otak kau!',null);
 </script>
