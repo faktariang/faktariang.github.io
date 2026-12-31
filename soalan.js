@@ -46,7 +46,7 @@ const MISI = {
       pilihan: ["Lebih kurang 4 minit", "Lebih kurang 4 saat"],
       jawapan: 1,
       fakta: "Cuma 4 saat setiap kali, tapi lebih 10,000 kali sehari! Kalau dicampur, jadi lebih 11 jam tidur.",
-      video: "https://youtu.be/uoEPNJP5VVM"
+      video: "https://youtu.be/tc3gVTvJoQw"
     },
     {
       jenis: "bs",
@@ -61,7 +61,7 @@ const MISI = {
       pilihan: ["Bergerigi", "Berkilat"],
       jawapan: 0,
       fakta: "Duit syiling perak Sepanyol dulu ada tepi yang bergerigi, jadi orang Melayu panggil ia 'ringgit'!",
-      video: "https://youtu.be/xf-MuFf1vaI"
+      video: "https://youtu.be/djaP6hLSs98"
     },
     {
       jenis: "bs",
@@ -76,7 +76,7 @@ const MISI = {
       pilihan: ["Padang lumba kuda", "Lombong bijih timah"],
       jawapan: 0,
       fakta: "Dulu ia tapak Kelab Lumba Kuda Selangor. Kelab itu kemudian berpindah ke Serdang.",
-      video: "https://youtu.be/-WWghww1ypE"
+      video: "https://youtu.be/_-SoAUfxCT0"
     },
     {
       jenis: "bs",
@@ -98,7 +98,7 @@ const MISI = {
       teks: "Dalam banyak syarikat penerbangan, kapten dan co-pilot tak makan menu yang sama.",
       jawapan: true,
       fakta: "Kalau satu makanan rosak, sekurang-kurangnya seorang juruterbang masih sihat untuk bawa kapal terbang!",
-      video: "https://youtu.be/z08qfCe_Kz8"
+      video: "https://youtu.be/HNWYh5vhuzY"
     },
     {
       jenis: "ab",
@@ -113,7 +113,7 @@ const MISI = {
       teks: "Malaysia ada duit kertas RM600 yang diiktiraf paling besar di dunia.",
       jawapan: true,
       fakta: "Saiznya 22 cm x 37 cm, lebih besar dari kertas A4! Guinness World Records iktiraf pada 2017.",
-      video: "https://youtu.be/lSmBtTNWcv8"
+      video: "https://youtu.be/djaP6hLSs98"
     },
     {
       jenis: "bs",
