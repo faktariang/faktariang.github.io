@@ -3,8 +3,10 @@
 Game kuiz bulanan Fakta Riang bersama Abu Chibi.
 Main di: https://faktariang.github.io/
 
+Game dah dilancarkan pada 1 Januari 2027 dengan Misi Disember 2026 (15 soalan).
+
 ## Kemas kini setiap bulan
-Tukar **`soalan.js` sahaja**: kemas kini `bulan`, 15 soalan, dan pautan `video` setiap soalan.
+Setiap bulan, tukar **`soalan.js` sahaja**: kemas kini `bulan`, 15 soalan, dan pautan `video` setiap soalan.
 - `jenis: "bs"` = Betul/Salah, `jawapan: true` atau `false`
 - `jenis: "ab"` = pilihan A/B, `jawapan: 0` (A) atau `1` (B)
 
