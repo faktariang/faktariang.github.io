@@ -248,6 +248,7 @@ function tunjukLevel(n){
   $('lvNo').textContent='LEVEL '+(n+1);$('lvNama').textContent=L.nama;$('lvIkon').textContent=L.ikon;$('lvDesc').textContent=L.boss?`${L.desc} Betul ${L.hp} kali untuk tumbangkan dia!`:L.desc;
   $('btnLevel').textContent=n?`MULA LEVEL ${n+1} ▶`:'MULA LEVEL 1 ▶';$('btnLevel').className='btn big'+(L.boss?' biru':'');
   lukisAbu('abuL',L.boss?P.terkejut:(n?P.bagus:P.terangkan),0);
+  if(n===0)suara('mula','abuL',P.terangkan); // Abu sambut pemain di laman Level 1
   if(n)[523,659,784,1047,1319].forEach((f,k)=>nada(f,k*.08,.14,'square',.07));
 }
 function mulaLevel(){
@@ -255,7 +256,7 @@ function mulaLevel(){
   $('arenaW').classList.toggle('hide',!L.boss);$('stage').classList.toggle('hide',!!L.boss);
   MZ=L.boss?MZ_BOSS:MZ_BIASA;
   if(L.boss){bossMax=bossHP=L.hp;bossKalah=false;bossMati=0;fx=[];abuPose=P.biasa;$('hp').style.width='100%';bossLoop();amsg('LAWAN!',900)}
-  soalan();if(n===0)suara('mula','abu',P.terangkan);muzikMula();
+  soalan();muzikMula();
 }
 function soalan(){
   const s=S[i],n=lvl(i),L=LV[n];sudah=false;dots();$('fb').classList.remove('show');
