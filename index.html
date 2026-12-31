@@ -195,10 +195,10 @@ const SFX={
 // Satu elemen audio sahaja, 'dibuka' semasa sentuhan pertama (MULA MISI),
 // supaya telefon (Android/iPhone) benarkan VO seterusnya dimainkan.
 const voEl=new Audio();voEl.preload='auto';
-const VOFILE={mula:'vo/mula.mp3?v=3',emas:'vo/emas.mp3',perak:'vo/perak.mp3',gangsa:'vo/gangsa.mp3',penutup:'vo/penutup.mp3'};
-// VO tamat (emas/perak/gangsa/penutup) dimatikan sementara: fail lama senyap. Tukar ke true bila fail baru dimasukkan.
-const VO_TAMAT=false;
-if(VO_TAMAT)['emas','perak','gangsa','penutup'].forEach(k=>{const l=document.createElement('link');l.rel='prefetch';l.href=VOFILE[k];document.head.appendChild(l)});
+const VOFILE={mula:'vo/mula.mp3?v=3',emas:'vo/emas.mp3?v=2',perak:'vo/perak.mp3?v=2',gangsa:'vo/gangsa.mp3?v=2',penutup:'vo/penutup.mp3?v=2',boss:'vo/boss.mp3?v=1'};
+// VO tamat (emas/perak/gangsa/penutup) dan VO boss tumbang. Tukar ke false untuk matikan.
+const VO_TAMAT=true;
+if(VO_TAMAT)['emas','perak','gangsa','penutup','boss'].forEach(k=>{const l=document.createElement('link');l.rel='prefetch';l.href=VOFILE[k];document.head.appendChild(l)});
 let voTalk=null,voLepas=null;
 function senyap(){voLepas=null;try{voEl.pause()}catch(e){}clearInterval(voTalk)}
 voEl.addEventListener('ended',()=>{clearInterval(voTalk);const f=voLepas;voLepas=null;f&&f()});
@@ -330,7 +330,7 @@ function serangBoss(betul){
   if(bossKalah){abuPose=P.hore;return}
   if(betul){abuPose=P.bagus;for(let k=0;k<6;k++)nada(1200-k*120,k*.03,.05,'square',.05);
     tembak([95,105],[252,90],'#5ad6ff',()=>{bossHP=Math.max(0,bossHP-1);shakeB=1;flashB=1;nada(110,0,.18,'sawtooth',.08);letup(252,90,'#5ad6ff');teksA('-1',252,36,'#FFC531');$('hp').style.width=(bossHP/bossMax*100)+'%';
-      if(bossHP<=0){bossKalah=true;bossMati=performance.now();pecah=0;abuPose=P.hore;setTimeout(()=>{[523,659,784,1047,784,1047,1319].forEach((f,k)=>nada(f,k*.11,.16,'square',.06));amsg('BOSS TUMBANG! 🏆',2000)},400)}})}
+      if(bossHP<=0){bossKalah=true;bossMati=performance.now();pecah=0;abuPose=P.hore;setTimeout(()=>{[523,659,784,1047,784,1047,1319].forEach((f,k)=>nada(f,k*.11,.16,'square',.06));amsg('BOSS TUMBANG! 🏆',2000)},400);if(VO_TAMAT)setTimeout(()=>suara('boss','abu',P.hore),1300)}})}
   else{abuPose=P.terkejut;tembak([235,95],[80,115],'#E8452E',()=>{shakeA=1;nada(300,0,.12,'sawtooth',.07);nada(200,.12,.3,'sawtooth',.07);letup(80,115,'#E8452E',12);teksA('?!',80,50,'#FF5A47');abuPose=P.sedih})}
 }
 function bossLoop(){cancelAnimationFrame(bRaf);const f=now=>{
